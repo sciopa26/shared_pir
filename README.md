@@ -14,6 +14,7 @@ We use **`kuka_leg_impedance.slx`** (23 December), in `impedance_leg_handover/`.
 |---|---|
 | `impedance_leg_handover/` | **Current model**, its scripts, robot geometry and first results |
 | `passive_analysis/` | Passive patient: saved runs, scripts, figures and [notes](passive_analysis/NOTES.md) |
+| `nullspace_analysis/` | Null-space verification: first study on the demo model, repeat on the current model, and [notes](nullspace_analysis/NOTES.md) |
 | `rehab_full_C.zip` | Older model, `rehab_robot.slx`. Not used for current results |
 | `kuka_impedance_demo.zip` | Earlier step: the lecturer's controllers adapted to the KUKA, without a physical leg |
 | `demo/` | The lecturer's UR5 exercise |
@@ -58,10 +59,21 @@ We use **`kuka_leg_impedance.slx`** (23 December), in `impedance_leg_handover/`.
 
 A stiffer robot follows the path better but does not push harder, because the leg's weight sets the force. Details and figures are in the [notes](passive_analysis/NOTES.md).
 
+## Results so far: null space
+
+| Null-space stiffness / damping | Movement completed | Largest position error | Joint 3 swing |
+|---|---|---|---|
+| 1000 / 65 (default) | yes | 26.6 mm | 19° |
+| 100 / 50 | yes | 26.5 mm | 99° |
+| 0 / 65 | no | 53.2 mm | 287° |
+| 0 / 0 | no | 40.7 mm | 246° |
+
+Without null-space stiffness the arm drifts into a joint limit and cannot finish the movement. Details are in the [notes](nullspace_analysis/NOTES.md).
+
 ## Still to do
 
 - [ ] Parameter justification and literature: leg masses, stiffness, K/D gains
-- [ ] Null-space verification: null-space stiffness 0 against the current value
+- [x] Null-space verification: null-space stiffness 0 against the current value
 - [x] Passive patient: simulation and analysis
 - [ ] Active patient: add it to this model, simulate and compare with passive
 - [ ] Report

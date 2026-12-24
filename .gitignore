@@ -10,3 +10,7 @@
 /demo2.zip
 /redundant robot (KUKA).zip
 /impedance_leg_handover.zip
+
+# Files MATLAB generates when the model runs
+/impedance_leg_handover/slprj/
+/impedance_leg_handover/*.slxc

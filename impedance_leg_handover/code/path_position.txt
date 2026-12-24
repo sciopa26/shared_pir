@@ -1,0 +1,32 @@
+function [wx, wy, wz, x, y, z] = fcn(t, tt)
+% ---- blocked hand: slow down, stop, and go back along the same path ----
+if t > tt
+    Tr = 0.6;  d = t - tt;                       % seconds to turn around
+    if d < Tr, t = tt + d - d^2/Tr;
+    else,      t = tt - (d - Tr);
+    end
+    if tt < 18, tmin = 8; else, tmin = 18; end   % go back to flat, or to bent if blocked while lowering
+    if t < tmin, t = tmin; end
+end
+t = max(t - 8, 0);
+L = 0.43;  yh = 0.815348;  zh = 0.354708;        % thigh = shank, hip position (y, z)
+sc = 0.28;  h = 0.058;                           % cuff: 28 cm below the knee, 5.8 cm above the bone line
+xp = 0.55;                                       % x of the leg plane
+a0 = 0;            a1 = 75*pi/180;               % hip: flat -> bent
+k0 = 5*pi/180;     k1 = 120*pi/180;              % knee bend: almost straight -> bent
+T = 10;                                          % seconds each way
+
+if t < T,       s = t/T;       g = 1;
+elseif t < 2*T, s = (t-T)/T;   g = -1;
+else,           s = 0;         g = 1;
+end
+m = 10*s^3 - 15*s^4 + 6*s^5;
+if g < 0, m = 1 - m; end
+
+a = a0 + (a1-a0)*m;                              % hip angle
+b = a - (k0 + (k1-k0)*m);                        % shank angle
+
+x = xp;
+y = yh - L*cos(a) - sc*cos(b) + h*sin(b);
+z = zh + L*sin(a) + sc*sin(b) + h*cos(b);
+wx = pi - b;  wy = 0;  wz = -pi/2;               % cuff square to the shin

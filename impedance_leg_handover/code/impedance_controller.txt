@@ -1,0 +1,11 @@
+function y = fcn(Lambda, ddx, D, K, de, e, dJA, dq, JA, q, q0, Kn, Dn)
+Fmax = 100;                              % N,   most the position spring may push
+Mmax = 25;                               % N*m, most the rotation spring may turn
+e(1:3) = atan2(sin(e(1:3)), cos(e(1:3)));
+f  = K*e;                                % 6x1 spring wrench [torque; force]
+nm = norm(f(1:3));  if nm > Mmax, f(1:3) = f(1:3)*Mmax/nm; end
+nf = norm(f(4:6));  if nf > Fmax, f(4:6) = f(4:6)*Fmax/nf; end
+a  = Lambda \ (Lambda*ddx - D*de - f - Lambda*dJA*dq);    % 6x1 hand acceleration
+Jp = pinv(JA);                           % 7x6, replaces JA\
+n  = Kn*(q0 - q) - Dn*dq;                % 7x1 posture spring-damper
+y  = Jp*a + (eye(7) - Jp*JA)*n;          % 7x1 joint accelerations

@@ -1,0 +1,39 @@
+function [vd, ad] = fcn(t, tt)
+% ---- blocked hand: slow down, stop, and go back along the same path ----
+r = 1;  rd = 0;                                  % path speed (1 = forward, -1 = back) and its rate
+if t > tt
+    Tr = 0.6;  d = t - tt;                       % seconds to turn around
+    if d < Tr, r = 1 - 2*d/Tr;  rd = -2/Tr;  t = tt + d - d^2/Tr;
+    else,      r = -1;                        t = tt - (d - Tr);
+    end
+    if tt < 18, tmin = 8; else, tmin = 18; end   % go back to flat, or to bent if blocked while lowering
+    if t < tmin, t = tmin;  r = 0;  rd = 0; end
+end
+t = max(t - 8, 0);
+L = 0.43;  sc = 0.28;  h = 0.058;
+a0 = 0;            a1 = 75*pi/180;
+k0 = 5*pi/180;     k1 = 120*pi/180;
+T = 10;                                          % must match the position block
+
+if t < T,       s = t/T;       g = 1;
+elseif t < 2*T, s = (t-T)/T;   g = -1;
+else,           s = 0;         g = 1;
+end
+m   = 10*s^3 - 15*s^4 + 6*s^5;
+md  = g*(30*s^2 - 60*s^3 + 30*s^4)/T;
+mdd = g*(60*s - 180*s^2 + 120*s^3)/T^2;
+if g < 0, m = 1 - m; end
+
+a = a0 + (a1-a0)*m;          b = a - (k0 + (k1-k0)*m);
+da = (a1-a0)*md;             db = da - (k1-k0)*md;
+dda = (a1-a0)*mdd;           ddb = dda - (k1-k0)*mdd;
+
+yd  = L*sin(a)*da + (sc*sin(b) + h*cos(b))*db;
+zd  = L*cos(a)*da + (sc*cos(b) - h*sin(b))*db;
+ydd = L*(sin(a)*dda + cos(a)*da^2) + (sc*sin(b) + h*cos(b))*ddb + (sc*cos(b) - h*sin(b))*db^2;
+zdd = L*(cos(a)*dda - sin(a)*da^2) + (sc*cos(b) - h*sin(b))*ddb - (sc*sin(b) + h*cos(b))*db^2;
+
+vd = [-db;0;0; 0; yd; zd];                       % angular rate of wx = pi - b is -db
+ad = [-ddb;0;0; 0; ydd; zdd];
+ad = ad*r^2 + vd*rd;                             % path run at speed r
+vd = vd*r;

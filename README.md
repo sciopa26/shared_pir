@@ -8,10 +8,11 @@ A simulated 7-joint KUKA iiwa holds a lying patient's shin in a soft cuff and mo
 
 ## Which model we use
 
-We use **`kuka_leg_impedance.slx`** (23 December). It is shared in the group as `impedance_leg_handover.zip` and is **not in this repository**. Its own README explains the blocks and settings.
+We use **`kuka_leg_impedance.slx`** (23 December), in `impedance_leg_handover/`. Its [own README](impedance_leg_handover/README.md) explains the blocks and settings.
 
-| In this repository | Content |
+| Item | Content |
 |---|---|
+| `impedance_leg_handover/` | **Current model**, its scripts, robot geometry and first results |
 | `passive_analysis/` | Passive patient: saved runs, scripts, figures and [notes](passive_analysis/NOTES.md) |
 | `rehab_full_C.zip` | Older model, `rehab_robot.slx`. Not used for current results |
 | `kuka_impedance_demo.zip` | Earlier step: the lecturer's controllers adapted to the KUKA, without a physical leg |
@@ -25,7 +26,7 @@ We use **`kuka_leg_impedance.slx`** (23 December). It is shared in the group as 
 
 ## Run the model
 
-1. Unzip `impedance_leg_handover.zip` and make its folder MATLAB's current folder.
+1. Make `impedance_leg_handover` MATLAB's current folder.
 2. Run:
    ```matlab
    load_arm_kuka

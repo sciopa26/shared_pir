@@ -1,23 +1,22 @@
 # Course material kept locally only
-/lecture 1.1-itslearning.pptx
-/lecture 1.2-itslearning.pptx
-/lecture 2-itslearning.pptx
-/lecture 3 - Itslearning.pptx
-/lecture 4.1 - Itslearning.pptx
-/lecture 4.2 - Itslearning.pptx
-/lecture 5 - Itslearning.pptx
-/lecture 6 - Itslearning.pptx
-/demo2.zip
+/PIR 2026 lectures/
+/demo/
+demo2.zip
 /redundant robot (KUKA).zip
-/impedance_leg_handover.zip
+impedance_leg_handover.zip
 
-# Personal notes
-/HOW_TO_NAVIGATE.txt
-/PROJECT_REQUIREMENTS.txt
+# Older model, not used in the report
+/rehab_full_C.zip
 
-# Active-leg tests, private for now
+# Private working files
 /rambo wip/
 
-# Files MATLAB generates when the model runs
-/impedance_leg_handover/slprj/
-/impedance_leg_handover/*.slxc
+# Files MATLAB generates when a model runs
+slprj/
+*.slxc
+*.mexw64
+*.asv
+*.autosave
+
+# Temporary Office files
+~$*

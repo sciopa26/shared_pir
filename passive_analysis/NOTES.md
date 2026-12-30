@@ -1,6 +1,6 @@
 # Passive patient: simulation and analysis
 
-Working notes for the report. Model: `kuka_leg_impedance.slx`, 23 December version. Each run lasts 30 s.
+Results behind Section 6 of the report. Model: `kuka_leg_impedance.slx`, 23 December version. Each run lasts 30 s.
 
 ## Files
 
@@ -8,7 +8,7 @@ Working notes for the report. Model: `kuka_leg_impedance.slx`, 23 December versi
 |---|---|
 | `runs/*.mat` | Logged signals of the five runs, at 100 Hz |
 | `analyse_passive.m` | Computes every number below and makes the figures. Plain MATLAB, no toolboxes |
-| `run_passive_cases.m` | Repeats the runs. Needs the model folder: `run_passive_cases('C:\...\impedance_leg_handover')` |
+| `run_passive_cases.m` | Repeats the runs. Needs the model folder: `run_passive_cases('C:\...\passive_patient')` |
 | `compact_run.m` | Helper that keeps the saved runs small |
 
 ## Set-up
@@ -68,7 +68,7 @@ Use the default run as the passive reference, and compare RMS error, mean and pe
 ## Limits to state
 
 - One leg size, one speed and one movement cycle per run.
-- Leg masses, joint stiffness and damping, cuff stiffness and the spasm are assumed values and need sources.
+- Leg masses, joint stiffness and damping, cuff stiffness and the spasm are assumed values.
 - The joint torque limits used for the percentages come from the older `rehab_robot` model and are not checked against a datasheet.
 - Work uses cuff force times tool speed. The cuff's small rotation torque is left out.
 - The 80 N peak is above the weight of the arm's rated 7 kg payload (about 69 N).

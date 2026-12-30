@@ -1,7 +1,7 @@
 function run_passive_cases(modelFolder, cases, stopTime)
 % Runs the passive-leg cases on kuka_leg_impedance.slx and saves them in runs/ at 100 Hz.
-%   run_passive_cases('C:\...\impedance_leg_handover')              all five cases
-%   run_passive_cases('C:\...\impedance_leg_handover', {'K2000'})   chosen cases
+%   run_passive_cases('C:\...\passive_patient')              all five cases
+%   run_passive_cases('C:\...\passive_patient', {'K2000'})   chosen cases
 % The model file is never saved, so its settings stay as they were.
 if nargin < 2, cases = {'default','spasm_off','K2000','K5000','blocked'}; end
 if nargin < 3, stopTime = 30; end

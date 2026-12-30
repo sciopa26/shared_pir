@@ -1,0 +1,85 @@
+PROJECT REQUIREMENTS
+Physically Interactive Robots, University of Southern Denmark (SDU)
+Course T550093101 / RM-PIR, 5 ECTS
+Last updated: 30 December 2026
+
+This file collects the requirements we worked from: the official course page, SDU's rules and the
+introductory lecture. It also shows where our report and repository cover them. Letters in [ ] refer to
+the sources at the end.
+
+
+1. WHAT WE HAND IN
+==================
+- One project report for the group, in English.  [A]
+- Deadline: before 31 December 2026.  [B]
+- An individual oral exam in English, where each student defends the report.  [A]
+- One grade per student on the 7-point scale, based on the report and the oral exam together, with an
+  internal second examiner.  [A]
+- Grading is individual, also for group work, and every student must take an active part.  [C]
+
+
+2. THE PROJECT
+==============
+- The project is open-ended: the students propose and design it themselves.  [A]
+- Our choice is leg rehabilitation with a simulated KUKA iiwa. The course page gives a safe impedance
+  controller for rehabilitation exercises as an example.  [A]
+- Our goal: develop, tune and test impedance control on a redundant (7-joint) robot arm, starting from
+  the lecturer's 6-joint demo (course material, not included in the repository).
+- Tools: MATLAB R2024b and Simulink.
+
+
+3. LEARNING GOALS AND WHERE WE COVER THEM
+=========================================
+The goals are the official ones, in our own words.  [A]
+
+Goal                                                            Report      Repository
+--------------------------------------------------------------  ----------  ---------------------------
+Robotics theory: kinematics, dynamics, redundancy               3.2-3.4     nullspace_analysis/
+How humans move                                                 5.1, 6.1    -
+How physical human-robot interaction works                      3.1, 5.3    -
+Possible applications                                           1, 2        -
+Impedance control, with its advantages and disadvantages        3.1, 6.2    passive_analysis/
+Implementation problems and control performance                 4, 6, 7     all the results
+How different control choices affect the human body             6.2-6.4, 7  passive_analysis/,
+                                                                            active_patient/
+Design requirements for the application                         2, 4.2      -
+Design and implementation of the system                         3-7         passive_patient/,
+                                                                            active_patient/
+
+
+4. USE OF AI TOOLS
+==================
+- AI tools are allowed in projects and reports, also when they are followed by an oral exam.  [C][D]
+- Their use must be stated clearly. Not stating it counts as plagiarism.  [D]
+- The reader must be able to see how AI contributed to the result.  [D]
+- AI tools are not allowed during the oral exam.  [D]
+
+We used an AI assistant, Claude (Anthropic). The declaration is in the report's appendix.
+
+
+5. WHAT WE SUBMIT
+=================
+Report
+- Summary, introduction and background (1, 2)
+- The controller and the tests on the arm alone (3, 4)
+- The leg model and the passive leg (5, 6)
+- The active leg (7)
+- Discussion, conclusion and future work (8, 9)
+- Appendix: links to the code and the videos, who did what, use of AI tools
+
+Repository
+- Passive leg model and analysis:  passive_patient/, passive_analysis/
+- Null-space analysis:             nullspace_analysis/
+- Active leg model and tests:      active_patient/
+- Videos of the simulation:        videos/
+- How to run everything:           README.md
+
+SOURCES
+=======
+[A] Official course page, version approved 1 October 2025:
+    https://odin.sdu.dk/sitecore/index.php?a=fagbesk&id=195239&listid=18921&lang=en
+[B] Introductory lecture, 4 September 2026.
+[C] Curriculum, MSc in Engineering - Robot Systems, valid from 1 September 2026.
+[D] SDU's rules on generative AI, in force since 1 September 2024:
+    https://libguides.sdu.dk/ai-eng/sdu-regulations-and-guidance
+    https://sdunet.dk/en/undervisning-og-eksamen/nyheder/2024/0628_gai

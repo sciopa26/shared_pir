@@ -13,7 +13,7 @@ The KUKA has 7 joints and the tool needs 6 degrees of freedom, so the arm can ch
 | `analyse_nullspace.m` | Prints the numbers below and makes the figure. Plain MATLAB |
 | `runs/*.mat` | Saved runs at 100 Hz. The normal run is `../passive_analysis/runs/default.mat` |
 
-To repeat the demo study, copy `nullspace_verification.m` into the unzipped `kuka_impedance_demo` folder and run it there.
+To repeat the demo study, copy `nullspace_verification.m` into the unzipped `kuka_impedance_demo` folder (the zip is in `passive_patient/`) and run it there.
 
 ## Part 1: demo model, no leg
 
@@ -53,6 +53,6 @@ The arm stays closer to its preferred posture, and the tool error hardly changes
 ## Limits to state
 
 - With both gains off, the simulated torque jumps to thousands of N·m when a joint hits its limit. The model has no torque limit, so do not quote these values as real.
-- The joint limits are the usual iiwa 7 values (170, 120, 170, 120, 170, 120, 175°) and need a datasheet reference.
+- The joint limits are the usual iiwa 7 values (170, 120, 170, 120, 170, 120, 175°) and were not checked against a datasheet.
 - Even in the normal run the arm starts about 30° from q0, summed over the joints as a vector length.
 - One movement and one leg size. Simulation only.

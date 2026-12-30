@@ -1,7 +1,7 @@
 function run_nullspace_cases(modelFolder, cases, stopTime)
 % Null-space check on the current model, kuka_leg_impedance.slx. Saves runs/<case>.mat at 100 Hz.
-%   run_nullspace_cases('C:\...\impedance_leg_handover')            all three cases
-%   run_nullspace_cases('C:\...\impedance_leg_handover', {'off'})   one case
+%   run_nullspace_cases('C:\...\passive_patient')            all three cases
+%   run_nullspace_cases('C:\...\passive_patient', {'off'})   one case
 % off: Kn = 0, Dn = 0.   Kn0: Kn = 0, Dn = 65, damping only.   Kn100: Kn = 100, Dn = 50, the gains of the earlier demo model.
 % The normal gains (Kn = 1000, Dn = 65) are already saved in ../passive_analysis/runs/default.mat.
 % The model file is never saved, so its settings stay as they were.

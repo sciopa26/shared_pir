@@ -1,0 +1,35 @@
+function [tau_hip, tau_knee] = fcn(q_hip, q_knee, effort, t)
+
+% The patient's own muscles carry a fraction of the leg's weight.
+% effort = [at start of movement, at end of movement]:
+% [0 0] relaxed   
+% [0.5 0.5] carries half   
+% [0.75 0.25] gets tired   
+% negative = pushes the wrong way
+
+% Angles in rad, torques in N*m.
+
+mt = 7.5;	% thigh mass (kg)
+ms = 3.49;	% shank mass (kg9
+mf = 1.09;	% foot mass (kg)
+
+L  = 0.43;	% thigh length (m)
+ct = 0.172;	% centre of mass from hip (m)
+cs = 0.172;     % centre of mass from knee (m)
+fa = 0.45;	% foot centre of mass: along the shank (m)
+fn = 0.053;     % foot centre of mass: towards the toes (m)
+g  = 9.80665;	% gravity
+
+a = q_hip;		% thigh angle above horizontal
+b = q_hip + q_knee;	% shank angle above horizontal (knee flexion negative)
+
+% torques that would hold the leg still against gravity
+hold_knee = g * (ms * cs * cos(b) + mf * (fa * cos(b) - fn * sin(b)));
+hold_hip  = g * (mt * ct + (ms + mf) * L) * cos(a) + hold_knee;
+
+p = min(max((t - 8)/20, 0), 1);        % the leg moves from t = 8 s to t = 28 s
+level = effort(1) + (effort(2) - effort(1)) * p;
+ramp  = min(max((t - 8)/2, 0), 1);         % muscles switch on smoothly over 2 s
+
+tau_hip  = level * ramp * hold_hip;
+tau_knee = level * ramp * hold_knee;

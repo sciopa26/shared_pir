@@ -11,6 +11,13 @@
 /redundant robot (KUKA).zip
 /impedance_leg_handover.zip
 
+# Personal notes
+/HOW_TO_NAVIGATE.txt
+/PROJECT_REQUIREMENTS.txt
+
+# Active-leg tests, private for now
+/rambo wip/
+
 # Files MATLAB generates when the model runs
 /impedance_leg_handover/slprj/
 /impedance_leg_handover/*.slxc

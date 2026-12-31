@@ -6,7 +6,7 @@ In the passive model (`kuka_leg_impedance.slx`, in `passive_patient/`) the patie
 
 The model `kuka_leg_active.slx` is a copy of the passive model with the patient's muscles added. The original has not been changed. With the effort at 0, it gives the same results as the original (26.6 mm largest error, 55.0 N mean force, 80 N peak force).
 
-Keep in mind I used Claude to develop all of this and part of the code. Claude was also used to update this README.
+Claude was used as an assistance tool to develop and update this README and correct the code.
 
 ## 1. Changes to the model
 
